@@ -1,0 +1,27 @@
+# Template. Copy to Caddyfile next to your docker-compose.yml and .env.
+# Set PASSBOLT_DOMAIN in .env. The compose file passes it to the Caddy
+# container as an environment variable, which is where Caddy reads {$...} from.
+
+{
+	# A client that connects by IP address sends no server name. This gives
+	# those connections a certificate instead of a failed handshake.
+	default_sni {$PASSBOLT_DOMAIN}
+}
+
+# List every name and address the server is reached by. Caddy routes by the
+# host name, so a certificate that covers an address is not enough on its own.
+{$PASSBOLT_DOMAIN} {
+	tls /certs/cert.crt /certs/cert.key
+
+	reverse_proxy https://passbolt:443 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+	}
+}
