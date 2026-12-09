@@ -216,6 +216,7 @@ Everything persistent is under `./data/`:
 | `data/app/gnupg/.gnupg/` | the server keyring |
 | `data/app/jwt/` | JWT signing keys |
 | `data/app/uploads/` | uploaded files and avatars |
+| `data/ssl/` | the proxy's certificate and key (`cert.crt`, `cert.key`) |
 | `.env`, `docker-compose.yml`, `Caddyfile` | configuration, including every secret |
 
 Take a consistent copy with the application stopped; stop the database just
@@ -258,6 +259,7 @@ with `ERROR 2002 (HY000)` — cannot connect over the socket. Wait until the
 database accepts connections before the load:
 
 ```bash
+docker compose start db
 until docker exec passbolt-db-1 sh -c \
   'mysqladmin ping -upassbolt -p"$MYSQL_PASSWORD" --silent'; do sleep 1; done
 docker exec -i passbolt-db-1 sh -c \

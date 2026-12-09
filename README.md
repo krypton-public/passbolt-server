@@ -54,6 +54,11 @@ The paragraph on limiting who can reach the server (`server/README.md`) was
 added after those runs: its rules were loaded in an isolated network
 namespace and were not run on the lab server.
 
+After an outside review, the Redis health check in the compose file was
+changed: the new check was run by hand in the running lab container (it
+passes with the right password and fails with a wrong one); a first start
+with the changed file was not run.
+
 Not run: a change to a newer image version; any step that needs a web browser.
 
 ## Security notes

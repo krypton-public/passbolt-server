@@ -60,6 +60,10 @@ EOF
 NEW_FP=$(docker exec passbolt-passbolt-1 su -s /bin/bash www-data -c \
   'gpg --list-secret-keys --with-colons passbolt@example.com' | awk -F: '/^fpr/{print $10; exit}')
 echo "$NEW_FP"
+# Exactly one secret key must carry that name, or the line above picked the
+# first one listed, which is not then necessarily the new key:
+docker exec passbolt-passbolt-1 su -s /bin/bash www-data -c \
+  'gpg --list-secret-keys --with-colons passbolt@example.com' | grep -c '^sec'
 echo "$NEW_FP" > new-fpr.txt   # later steps may run in DIFFERENT shells: a
                                # shell variable does not survive the fence, and
                                # an empty $NEW_FP in step 3 makes --export ""
@@ -191,8 +195,14 @@ print("server copy re-encrypted")
 ```
 
 There may be more than one row with `user_id IS NULL` (the health check's
-FAIL text names only the first of them); the `UPDATE` above rewrites all of
-them.
+FAIL text names only the first of them); the `UPDATE` above rewrites every
+row of the one metadata key it names. A server that holds more than one
+metadata key (an older one kept after a change) has such rows for each of
+them: list the keys and repeat the step for each one.
+
+```sql
+SELECT DISTINCT metadata_key_id FROM metadata_private_keys WHERE user_id IS NULL;
+```
 
 The script `../passbolt-client/scripts/passbolt_share.py fix-metadata-key` repairs a user's
 copy the same way (`../passbolt-client/references/sharing.md`).

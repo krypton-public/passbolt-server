@@ -13,6 +13,9 @@
 {$PASSBOLT_DOMAIN} {
 	tls /certs/cert.crt /certs/cert.key
 
+	# The proxy does not check the application's own certificate: the two talk
+	# on the private network of this compose file only. Remove the three
+	# lines below when the application's certificate is one you issued.
 	reverse_proxy https://passbolt:443 {
 		transport http {
 			tls_insecure_skip_verify

@@ -32,7 +32,7 @@ To start registration follow the link provided in your mailbox or here:
 https://passbolt.example.com/setup/start/<user-id>/<token>
 ```
 
-Save that link: the user's setup needs no email when it is at hand. If you DO
+The link carries a one-time token, and it now sits in the terminal and in the shell history of the account that ran the command. Save that link: the user's setup needs no email when it is at hand. If you DO
 want the email sent (SMTP configured), flush the queue; otherwise skip it
 (`server/admin.md`, "Email"):
 
