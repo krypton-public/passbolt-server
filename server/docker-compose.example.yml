@@ -1,0 +1,111 @@
+# Template. Copy to docker-compose.yml next to your .env and Caddyfile.
+# No password, key, domain or address appears here: every value comes from .env
+# or is a container-local service name.
+
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: passbolt
+      MYSQL_USER: passbolt
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - ./data/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "passbolt", "-p${MYSQL_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - passbolt-net
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --requirepass "${REDIS_PASSWORD}" --dir /data
+    volumes:
+      - ./data/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - passbolt-net
+
+  passbolt:
+    # Pin the tag. After changing it, check the PHP version in the container
+    # (php -v): a PHP security fix needs a rebuilt image even when the
+    # Passbolt version did not change.
+    image: passbolt/passbolt:${PASSBOLT_IMAGE_TAG}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_FULL_BASE_URL: "https://${PASSBOLT_DOMAIN}"
+      # Email is sent with these names. The APP_EMAIL_* names that the image
+      # also lists are not the ones the application reads.
+      EMAIL_TRANSPORT_DEFAULT_CLASS_NAME: "Smtp"
+      EMAIL_TRANSPORT_DEFAULT_HOST: ${SMTP_HOST}
+      EMAIL_TRANSPORT_DEFAULT_PORT: ${SMTP_PORT}
+      EMAIL_TRANSPORT_DEFAULT_USERNAME: ${SMTP_USER}
+      EMAIL_TRANSPORT_DEFAULT_PASSWORD: ${SMTP_PASSWORD}
+      EMAIL_TRANSPORT_DEFAULT_TLS: "true"
+      EMAIL_DEFAULT_FROM: ${SMTP_FROM}
+      EMAIL_TRANSPORT_DEFAULT: "smtp"
+      PASSBOLT_EMAIL_VALIDATE_MX: "false"
+      PASSBOLT_SECURITY_SMTP_SETTINGS_ENDPOINTS_DISABLED: "true"
+      DATASOURCES_DEFAULT_HOST: db
+      DATASOURCES_DEFAULT_USERNAME: passbolt
+      DATASOURCES_DEFAULT_PASSWORD: ${MYSQL_PASSWORD}
+      DATASOURCES_DEFAULT_DATABASE: passbolt
+      REDIS_URL: "redis://:${REDIS_PASSWORD}@redis:6379"
+      APP_SECURITY_JWT_SECRET: ${JWT_SECRET}
+      # The app is only ever reached over https by the proxy in front, so
+      # require it: this is what the health check expects (setting false makes
+      # it report "[FAIL] Passbolt is not configured to force SSL use.").
+      PASSBOLT_SSL_FORCE: "true"
+      # Required for a healthy server (see env.example): read the fingerprint
+      # from the keyring after the first start, put it in .env, and uncomment:
+      # PASSBOLT_GPG_SERVER_KEY_FINGERPRINT: ${PASSBOLT_GPG_SERVER_KEY_FINGERPRINT}
+    # Lab without DNS — make PASSBOLT_DOMAIN resolve inside this container
+    # (the app fetches its own base URL for the health self-check).
+    # SERVICE LEVEL, not inside environment: a dedented copy under
+    # `environment:` fails with "must be a string, number, boolean or null".
+    # extra_hosts:
+    #   - "${PASSBOLT_DOMAIN}:host-gateway"
+    volumes:
+      - ./data/app/gpg:/etc/passbolt/gpg
+      # The keyring on a volume: without it every container recreate loses the
+      # server key and every client fails to log in.
+      - ./data/app/gnupg/.gnupg:/var/lib/passbolt/.gnupg
+      - ./data/app/jwt:/etc/passbolt/jwt
+      - ./data/app/uploads:/usr/share/passbolt/app/webroot/uploads
+    networks:
+      - passbolt-net
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      # Caddy reads the server name from its environment for the Caddyfile.
+      PASSBOLT_DOMAIN: ${PASSBOLT_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/ssl/cert.crt:/certs/cert.crt:ro
+      - ./data/ssl/cert.key:/certs/cert.key:ro
+    networks:
+      - passbolt-net
+
+networks:
+  passbolt-net:
+    driver: bridge
