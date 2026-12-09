@@ -169,7 +169,11 @@ docker exec passbolt-passbolt-1 su -s /bin/bash www-data -c \
 ```
 
 The output shows the SMTP conversation; look for the successful authentication
-and the final "queued" reply.
+and the final "queued" reply. With the templates' placeholder `SMTP_HOST`
+there is no conversation: the command exits 1 with `getaddrinfo … failed`,
+the PERMANENT failure the queue section describes. The authentication and
+"queued" output appears only once `SMTP_HOST` names a resolvable mail
+server.
 
 **The queue.** Passbolt puts outgoing mail in the `email_queue` table. The
 container's cron does not always send it promptly, so after registering a
@@ -228,6 +232,7 @@ Everything persistent is under `./data/`:
 | `data/app/jwt/` | JWT signing keys |
 | `data/app/uploads/` | uploaded files and avatars |
 | `data/ssl/` | the proxy's certificate and key (`cert.crt`, `cert.key`) |
+| `data/redis/` | the Redis data (`dump.rdb`) |
 | `.env`, `docker-compose.yml`, `Caddyfile` | configuration, including every secret |
 
 Take a consistent copy with the application stopped; stop the database just
@@ -248,15 +253,18 @@ sha256sum db.sql data-and-config.tgz > SHA256SUMS
 `tar` must run as root: `data/db/`, the `data/app/gnupg/.gnupg` keyring
 (mode 700) and `data/app/jwt/` (750 root:www-data) are unreadable to the
 unprivileged user, and tar exits 2 having skipped them — an incomplete
-archive. `sha256sum -c` against a checksum made from that same file still
-passes: it proves the copy did not change in transit, not that it is
-complete. List the archive and confirm those three paths are present, then
-copy `db.sql`, `data-and-config.tgz` and `SHA256SUMS` to somewhere encrypted
-and off this machine (the archive is root-owned; removing it needs `sudo rm`).
+archive. A root run still prints four `tar: … S.gpg-agent*: socket
+ignored` lines for the keyring's gpg-agent sockets; that is correct and
+the exit status stays 0. `sha256sum -c` against a checksum made from that
+same file still passes: it proves the copy did not change in transit, not
+that it is complete. List the archive and confirm those four paths are
+present, then copy `db.sql`, `data-and-config.tgz` and `SHA256SUMS` to
+somewhere encrypted and off this machine (the archive is root-owned;
+removing it needs `sudo rm`).
 
 ```bash
 sudo tar tzf data-and-config.tgz > tar-list.txt
-for p in data/db data/app/gnupg/.gnupg data/app/jwt; do
+for p in data/db data/app/gnupg/.gnupg data/app/jwt data/redis; do
   grep -q "^$p" tar-list.txt && echo "present: $p" || echo "MISSING: $p"
 done
 rm tar-list.txt
@@ -303,12 +311,18 @@ docker compose ps
 
 To rehearse without touching the live vault, restore into a separate
 directory as its own compose project (`-p <project>`) with proxy ports the
-live ones do not use. Two things change in a scratch project: copy `db.sql`
-into the scratch directory before the load step (the archive does not
-contain it), and read the container names from `docker compose ps` there —
+live ones do not use. Three things change in a scratch project: copy
+`db.sql` into the scratch directory before the load step (the archive does
+not contain it); read the container names from `docker compose ps` there —
 compose names them `<project>-db-1` and `<project>-passbolt-1`, not
-`passbolt-db-1`. Point a one-off client config at the scratch copy to
-check the restore from the client side: a Go CLI config file whose
+`passbolt-db-1`; and, because a scratch project has no containers yet,
+replace the restore block's `docker compose start db` with `docker compose
+up -d db` before the load and its final `docker compose start` with
+`docker compose up -d` — `start` only restarts existing containers: it
+fails when there are none (`no container found for project "<project>":
+not found`) and later exits 0 having started nothing. Point a one-off
+client config at the scratch copy to check the restore from the client
+side: a Go CLI config file whose
 `serveraddress` is the scratch address (`https://<host>:<scratch-port>`,
 used as `passbolt --config <scratch.toml> list resource`), and
 `PASSBOLT_URL=<same address>` for the Python client — the scratch copy must
