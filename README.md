@@ -4,7 +4,9 @@
 > instance-specific comes from your own `.env` file, which you create and
 > never commit.
 
-Run a self-hosted Passbolt server from templates: the skill page
+Run a self-hosted Passbolt server from templates (this skill is its own
+repository; the client skill is a separate repository installed beside this
+one): the skill page
 (`SKILL.md`), the install and admin pages, the recovery pages, and the
 three server templates. Using a vault is the sibling skill
 `passbolt-client`.

@@ -32,9 +32,9 @@ needed (`runuser -u nobody ...` exists only for a root shell).
 
    ```bash
    mkdir -p ~/passbolt && cd ~/passbolt
-   cp <this repo>/passbolt-server/server/docker-compose.example.yml docker-compose.yml
-   cp <this repo>/passbolt-server/server/Caddyfile.example Caddyfile
-   cp <this repo>/passbolt-server/server/env.example .env
+   cp <this repo>/server/docker-compose.example.yml docker-compose.yml
+   cp <this repo>/server/Caddyfile.example Caddyfile
+   cp <this repo>/server/env.example .env
    chmod 600 .env
    ```
 
