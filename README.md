@@ -26,7 +26,7 @@ three server templates. Using a vault is the sibling skill
 
    ```bash
    mkdir -p ~/.hermes/skills/passbolt-server
-   cp -r SKILL.md LICENSE references server ~/.hermes/skills/passbolt-server/
+   cp -r README.md SKILL.md LICENSE references server ~/.hermes/skills/passbolt-server/
    ```
 
 2. Install the server with `server/README.md`, "First start". It copies

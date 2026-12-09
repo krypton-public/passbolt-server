@@ -152,7 +152,7 @@ holds their own copy rebuilds it:
 
 ```python
 import json, os, subprocess, sys, tempfile
-sys.path.insert(0, "<path to this repo>/scripts")
+sys.path.insert(0, os.path.expanduser("~/.hermes/skills/passbolt-client/scripts"))
 from passbolt_api import PassboltClient, load_config
 
 load_config()
