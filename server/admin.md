@@ -122,6 +122,15 @@ with the tombstone only — its permission and secrets rows are purged too.
 Verify with the "Database access" SQL on the deleted user id: every such
 count reads 0.
 
+A deleted account can no longer sign in from its own settings: the Python
+client answers `error: Stage 1 failed: HTTP 400. Check PASSBOLT_URL, the
+fingerprint, and that the user account is set up.` and the Go CLI
+`Error: logging in: doing Stage 1 Request: API error (code 400): There is
+no user associated with this key. User not found.` — both exit 1. That
+pair says the server knows no active user for this key: a deleted account
+(tombstone row in `users_index`) or a key the server never saw. Check
+`users_index` for the tombstone before debugging the client's config.
+
 The delete has one hard precondition: a user who is the SOLE OWNER of any
 content shared with someone else cannot be deleted — the call answers 400
 "The user cannot be deleted. The user should not be sole owner of shared
@@ -129,7 +138,13 @@ content, transfer the ownership to other users." Sole owner here is
 precise: the user holds the only type-15 row of a shared resource, so a
 resource shared as type 7 still blocks the delete — a 7-row co-holder is
 not enough. Hand a second ownership out first: share the content to
-another user as type 15, then delete the account. Note a re-share cannot
+another user as type 15, then delete the account. The transfer share is
+gated by the sender's own permission row like any share, so it must be
+SENT BY an account that already holds type 15 on that content — usually
+the user being deleted, whose row is the sole 15. A sender holding only
+type 7 (or 1) cannot send it: the server answers 403 "You are not
+authorized to share this resource."
+(`../passbolt-client/references/sharing.md`). Note a re-share cannot
 change a row's type either — a receiver
 with a row already answers the shared-already 400
 (`../passbolt-client/references/sharing.md`) — so the transfer goes to a DIFFERENT user, not
