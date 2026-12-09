@@ -221,7 +221,7 @@ bootstrap note has you keep the five files for that).
 - Health check shows no key errors.
 - `~/.venvs/passbolt/bin/python ~/.hermes/skills/passbolt-client/scripts/passbolt_api.py me` answers for a user.
 - A user's browser extension signs in; browsers that cached the old server
-  key need site data cleared: `../references/server-key-regeneration.md`.
+  key need site data cleared: `references/server-key-regeneration.md`.
 
 ## Preventing a repeat
 

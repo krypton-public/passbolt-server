@@ -77,9 +77,10 @@ server", included — logs in with that interpreter and that key.
 A new account holds no copy of the organisation's shared metadata key and
 cannot read shared entries until an admin hands it one, once. The check that
 says whether a copy is needed, and the two commands, are in the client skill:
-`../passbolt-client/references/agent-onboarding.md`, section 5. Run that check and
-its commands as the new account, not as the admin (the client page shows
-how a second account is addressed). The server keeps one copy per account
+`../passbolt-client/references/agent-onboarding.md`, section 5. Run the check
+as the new account, not as the admin (the client page shows how a second
+account is addressed); the two commands run as the admin, which is the
+account that hands the copy over. The server keeps one copy per account
 and metadata key, so a second attempt answers
 `400 The metadata private keys could not be created.`
 

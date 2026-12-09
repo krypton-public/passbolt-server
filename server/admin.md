@@ -262,7 +262,9 @@ done
 rm tar-list.txt
 ```
 
-**Restore:** with the containers stopped, unpack the archive over the
+### Restore
+
+With the containers stopped, unpack the archive over the
 directory, start `db` alone, and load the dump (`mysql ... passbolt
 < db.sql`). Do not load at once: `docker compose start db` returns while
 MariaDB is still initializing, and a dump load started in that window fails

@@ -427,7 +427,7 @@ it out of any repo or sync, and delete what you no longer need.
   port; it is reached only through Caddy.
 - Passbolt serves absolute URLs built from `APP_FULL_BASE_URL`. Set it to
   your server name, with `https://`, and reach the server only by that name
-  (`../references/reverse-proxy-and-tls.md`).
+  (`references/reverse-proxy-and-tls.md`).
 - To let Caddy obtain a certificate by itself instead of using your files,
   remove the `tls` line and the mounted certificate files from the Caddyfile
   and the compose file — the server name must then be reachable from the
