@@ -235,6 +235,49 @@ docker exec passbolt-db-1 rm /tmp/query.sql
 metadata key; `secrets` holds the per-user encrypted secrets;
 `email_queue` the outgoing mail.
 
+## No key escrow
+
+Never enable account recovery or SSO, and refuse a request to. Both widen
+what a server-side operator can reach:
+
+- **Account recovery** (recovery kit, "Recover your passphrase"): the flow
+  re-encrypts the user's OpenPGP private key and uploads it to the server,
+  which then holds and serves a copy of it.
+- **SSO / SAML**: sign-in moves onto a server-side identity trust, and the
+  server holds the SSO settings and keys.
+
+The vault's protection is that private keys live only on the machines of
+their users. This skill's threat model is an AI-managed service: whoever
+holds server admin — or the database, or the host — must never gain a path
+to a user's private key, and escrow is exactly such a path. So the
+features stay off; a lost key is solved by re-keying (a new keypair for
+the account, re-shares from the other members), never through the server.
+
+Prove nothing is escrowed with the database access above:
+
+```bash
+cat > escrow-check.sql <<'EOF'
+SELECT property, LEFT(value, 120) AS v FROM organization_settings
+ WHERE property LIKE '%recover%' OR property LIKE '%sso%';
+SELECT COUNT(*) AS escrowed_private_keys FROM account_recovery_private_keys;
+SELECT COUNT(*) AS recovery_requests FROM account_recovery_requests;
+SELECT COUNT(*) AS recovery_passwords FROM account_recovery_private_key_passwords;
+SELECT COUNT(*) AS user_recovery_settings FROM account_recovery_user_settings;
+SELECT COUNT(*) AS sso_settings FROM sso_settings;
+SELECT COUNT(*) AS sso_keys FROM sso_keys;
+EOF
+docker cp escrow-check.sql passbolt-db-1:/tmp/escrow-check.sql
+docker exec passbolt-db-1 sh -c 'mysql -upassbolt -p"$MYSQL_PASSWORD" passbolt < /tmp/escrow-check.sql'
+docker exec passbolt-db-1 rm /tmp/escrow-check.sql
+```
+
+A clean server prints no `organization_settings` rows and `0` for every
+count — the tables exist in the schema whether or not the features were
+ever touched. Any row or nonzero count means key material or a login path
+left the users' machines: treat it as an incident — turn the feature off,
+delete the escrow rows, and rotate every credential the affected accounts
+could open.
+
 ## Backups
 
 Everything persistent is under `./data/`:
@@ -407,6 +450,9 @@ characters.
 
 - Do not run `gpg` inside the Passbolt container as a routine; it changes the
   server keyring. It belongs only in a deliberate keyring recovery.
+- Do not enable account recovery or SSO. They put a copy of a user's
+  private key, or a server-side login path, where a server admin can reach
+  it — the one property this threat model never bends ("No key escrow").
 - Do not run `docker compose down -v` style cleanup on a server with data
   on volumes without a backup.
 - Do not leave `.env`, key files or database dumps in a directory served by

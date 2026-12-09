@@ -15,7 +15,7 @@ three server templates. Using a vault is the sibling skill
 |---|---|
 | `SKILL.md` | The skill: when to use it, the rules, the pages, how to verify |
 | `server/README.md` | Install and first start; setting up the organisation metadata key; ports and files |
-| `server/admin.md` | Health check, email, users, database access, backups and restore |
+| `server/admin.md` | Health check, email, users, database access, no-escrow check, backups and restore |
 | `server/keyring-recovery.md` | Recovering the server's OpenPGP keyring |
 | `server/env.example` | Every setting you fill in, copied to `.env` beside the compose file |
 | `server/docker-compose.example.yml` | The four services, with every secret taken from `.env` |

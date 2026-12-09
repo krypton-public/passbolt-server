@@ -1,7 +1,7 @@
 ---
 name: passbolt-server
 description: "Install, run, back up, restore or repair a self-hosted Passbolt server."
-version: 1.0.0
+version: 1.1.0
 author: public-ai-skills contributors
 license: WTFPL-2.0
 platforms: [linux]
@@ -58,13 +58,20 @@ Not for: a hosted Passbolt service, or anything inside a vault (that is
 7. **Check the vault through a client.** A repaired or restored server is
    proven when an account signs in and reads an entry. That needs the client
    skill, `../passbolt-client/SKILL.md`.
+8. **Never enable account recovery or SSO.** A recovery flow puts a wrapped
+   copy of a user's private key on the server, and SSO moves sign-in onto a
+   server-side trust path; the vault depends on private keys living only on
+   the machines of their users. This is an AI-managed service: whoever holds
+   server admin must never gain a path to a user's key. Lost keys are
+   re-keyed, never recovered through the server. `server/admin.md`,
+   "No key escrow", carries the check that proves nothing is escrowed.
 
 ## Pages
 
 | Page | What it covers |
 |---|---|
 | `server/README.md` | Install and first start; the one-time setup of the organisation metadata key that makes new-style resources shareable; ports and files |
-| `server/admin.md` | Health check and what it complains about; email and the mail queue; users; database access; backups and restore; reset to a fresh server; writing the `.env` |
+| `server/admin.md` | Health check and what it complains about; email and the mail queue; users; database access; the no-escrow check; backups and restore; reset to a fresh server; writing the `.env` |
 | `server/keyring-recovery.md` | Recovering when the server's OpenPGP keyring was lost or its key changed |
 | `references/accounts.md` | Registering an account, checking its setup, handing over the shared metadata key, deleting and restoring |
 | `references/reverse-proxy-and-tls.md` | One canonical address; certificates; proxy versus backend TLS; clients cache the server key |
