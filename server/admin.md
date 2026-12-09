@@ -181,8 +181,10 @@ An `error` on the row that names the SMTP host (`getaddrinfo for … failed`)
 is a PERMANENT failure, not a queue lag: the mail server could not be
 resolved. Fix the SMTP settings, or ignore the queue and use the link
 `register_user` printed. `cake passbolt purge_email_queue` clears unsent rows
-after three tries (rows with `send_tries >= 3`; a row two tries in stays
-queued and goes on the try that reaches 3).
+after three tries (rows with `send_tries >= 3`). A row at two tries
+survives only until its third try is counted; the mail job runs in the
+background between your commands, so rows you saw at two can be gone after
+the next run.
 
 ## Database access
 
@@ -284,7 +286,11 @@ docker compose ps
 
 To rehearse without touching the live vault, restore into a separate
 directory as its own compose project (`-p <project>`) with proxy ports the
-live ones do not use. Point a one-off client config at the scratch copy to
+live ones do not use. Two things change in a scratch project: copy `db.sql`
+into the scratch directory before the load step (the archive does not
+contain it), and read the container names from `docker compose ps` there —
+compose names them `<project>-db-1` and `<project>-passbolt-1`, not
+`passbolt-db-1`. Point a one-off client config at the scratch copy to
 check the restore from the client side: a Go CLI config file whose
 `serveraddress` is the scratch address (`https://<host>:<scratch-port>`,
 used as `passbolt --config <scratch.toml> list resource`), and
