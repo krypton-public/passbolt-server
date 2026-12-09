@@ -70,6 +70,11 @@ Not for: a hosted Passbolt service, or anything inside a vault (that is
 | `references/reverse-proxy-and-tls.md` | One canonical address; certificates; proxy versus backend TLS; clients cache the server key |
 | `references/server-key-regeneration.md` | Checking whether the server key changed, and clearing the copy a client stored |
 
+How to read a path in these pages: one that carries a directory
+(`server/…`, `references/…`) is relative to this skill's folder; a bare file
+name is relative to the folder of the page that names it;
+`../passbolt-client/…` names the sibling skill.
+
 ## Verification
 
 Do not report success without each check's criterion.
