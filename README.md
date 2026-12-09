@@ -46,16 +46,15 @@ three server templates. Using a vault is the sibling skill
 
 The install, the metadata-key setup, the health check, accounts, the mail
 queue, backups, a restore over a running server, a reset to a fresh server
-and the keyring recovery were each run as written on a lab server and
-checked by their stated results before this skill was split from a single
-skill that also held the client pages. Since the split only paths changed:
-the pointers into the client skill, and three command paths, which now name
-the installed client skill. Two additions were made after the lab runs: the
-paragraph on limiting who can reach the server in `server/README.md`, which
-states what was checked for it, and this skill's own `SKILL.md` and
-`README.md`. The split form itself has not yet been run again on a clean
-machine. Not run at all: a change to a newer image version, and any step
-that needs a web browser.
+and the keyring recovery were each run as written on a clean machine against
+a lab server and checked by their stated results, in the form this
+repository has.
+
+The paragraph on limiting who can reach the server (`server/README.md`) was
+added after those runs: its rules were loaded in an isolated network
+namespace and were not run on the lab server.
+
+Not run: a change to a newer image version; any step that needs a web browser.
 
 ## Security notes
 
