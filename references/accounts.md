@@ -11,6 +11,12 @@ for one named `passbolt`: `passbolt-passbolt-1`.
 
 ## Register an account
 
+On a brand-new server the first account is your own. Its key is made on
+your machine the way an agent's is (`../passbolt-client/references/agent-onboarding.md`,
+section 1: that page's first note gives the paths for a machine's first
+account), and its setup is finished without a browser as in section 3 of
+the same page.
+
 Register the user with the role it needs:
 
 ```bash
@@ -50,8 +56,10 @@ section 3.
 A new account holds no copy of the organisation's shared metadata key and
 cannot read shared entries until an admin hands it one, once. The check that
 says whether a copy is needed, and the two commands, are in the client skill:
-`../passbolt-client/references/agent-onboarding.md`, section 5. The server
-keeps one copy per account and metadata key, so a second attempt answers
+`../passbolt-client/references/agent-onboarding.md`, section 5. Run that check and
+its commands as the new account, not as the admin (the client page shows
+how a second account is addressed). The server keeps one copy per account
+and metadata key, so a second attempt answers
 `400 The metadata private keys could not be created.`
 
 When a user's key changes after the copy was made, the copy no longer
