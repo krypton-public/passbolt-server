@@ -50,6 +50,11 @@ needed (`runuser -u nobody ...` exists only for a root shell).
    mkdir -p data/ssl
    ```
 
+   Put both files there before the first start. When a file the compose
+   file mounts is missing, the container engine creates a folder in its
+   place, and the proxy then cannot load the certificate until that folder
+   is removed and the file put in its place.
+
    The certificate must be one your clients trust, issued for the name in `PASSBOLT_DOMAIN`. In a lab with no
    CA, a self-signed certificate is fine: generate it with openssl (include
    `subjectAltName=DNS:<name>`), call `curl -k`, and set

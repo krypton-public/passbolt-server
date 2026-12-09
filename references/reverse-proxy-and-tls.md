@@ -34,6 +34,10 @@ Consequences:
   }
   ```
 
+  That setting answers connections that send no server name; it does not
+  add a second address. Every client is still set up with the one canonical
+  address from the section above.
+
 - A certificate that lists the IP address is not enough: the proxy also
   routes by host name, and an IP request carries none. List every name and
   address the server is reached by in the site block.
