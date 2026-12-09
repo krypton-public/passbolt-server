@@ -154,6 +154,12 @@ needed (`runuser -u nobody ...` exists only for a root shell).
    the fingerprint unset makes the health check report seven key faults
    (see `admin.md`).
 
+Before you go on to "Bootstrap a fresh server" below, one machine-side
+precondition has to exist: once the first account is set up, run
+`../passbolt-client/references/client-setup.md`, sections 2–3 (venv,
+local config, imported key) on this machine — the bootstrap's session
+helper logs in with exactly that interpreter and key.
+
 ## Bootstrap a fresh server (organisation metadata key + v5)
 
 Symptoms that this section fixes:
@@ -176,9 +182,12 @@ order the server accepts. All curl calls use `-k` on a self-signed lab (drop
 it with real TLS), `-b cookies` and `-H "X-CSRF-Token: $CSRF"`.
 
 **Session for the curl lines** — run AFTER the admin account is set up on
-this machine (`../passbolt-client/references/client-setup.md` §2–3): the helper performs a real
-login with that account. Use the venv interpreter (it imports the repo
-client and its libraries). Run it once from your server scratch directory:
+this machine (`../passbolt-client/references/client-setup.md` §2–3): the
+helper performs a real login with that account. Use the venv interpreter
+from that section (`~/.venvs/passbolt/bin/python`): the helper imports the
+client skill's scripts from its INSTALLED folder
+(`~/.hermes/skills/passbolt-client/scripts`) together with its libraries,
+not from the source tree. Run it once from your server scratch directory:
 
 ```bash
 ~/.venvs/passbolt/bin/python - <<'EOF'
