@@ -56,12 +56,23 @@ all**.
 If the health check reports `[FAIL] No server metadata private key found.` /
 `No active metadata key found.` / `The server does not have access to
 metadata key.`, the server's own `user_id NULL` key row is missing: run
-`server/README.md` step 3. Remaining WARNs are expected: a self-signed
-certificate (`Hostname does not match when validating certificates.`; some
-setups report `cURL Error (60) SSL certificate problem`), no NTP in the
-container, no `/etc/passbolt/passbolt.php` (configuration comes from
-environment variables), SMTP read from env, `PASSBOLT_EMAIL_VALIDATE_MX=false`,
-email notifications partly disabled.
+`server/README.md` step 3. Remaining WARNs are expected — eight lines on a
+self-signed lab server with no NTP:
+
+- `SSL peer certificate does not validate.`,
+  `Using a self-signed certificate.` and
+  `Hostname does not match when validating certificates.` — the
+  self-signed certificate (some setups report
+  `cURL Error (60) SSL certificate problem` instead of the hostname line);
+- `System clock and NTP service information cannot be found.` — no NTP in
+  the container;
+- `The passbolt config file is missing in /etc/passbolt/` — configuration
+  comes from environment variables, so no `/etc/passbolt/passbolt.php`;
+- `The SMTP Settings source is: env variables.` — SMTP read from env;
+- `Host availability checking is disabled.` —
+  `PASSBOLT_EMAIL_VALIDATE_MX=false`;
+- `Some email notifications are disabled by the administrator.` — email
+  notifications partly disabled.
 
 These are REAL faults:
 

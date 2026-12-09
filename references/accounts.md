@@ -1,9 +1,11 @@
 # Accounts: register, check, hand off, delete
 
 The server-side half of giving a user (a person, an agent or a script) a
-Passbolt account. The machine-side half — the user's own key, finishing
-setup without a browser, the client setup — is the client skill:
-`../passbolt-client/references/agent-onboarding.md`.
+Passbolt account. The machine-side half — the user's own key and finishing
+setup without a browser
+(`../passbolt-client/references/agent-onboarding.md`, sections 1 and 3),
+and the client setup (`../passbolt-client/references/client-setup.md`) —
+is the client skill.
 
 Run these on the server host, in the directory that holds
 `docker-compose.yml`. Container names follow the compose project directory;
@@ -12,10 +14,23 @@ for one named `passbolt`: `passbolt-passbolt-1`.
 ## Register an account
 
 On a brand-new server the first account is your own. Its key is made on
-your machine the way an agent's is (`../passbolt-client/references/agent-onboarding.md`,
-section 1: that page's first note gives the paths for a machine's first
-account), and its setup is finished without a browser as in section 3 of
-the same page.
+your machine with section 1 of
+`../passbolt-client/references/agent-onboarding.md` — that block is
+written for an agent account, so for this machine's FIRST account rewrite
+it before running it:
+
+- Replace every path that points into the `agent/` subdirectory with the
+  flat first-account path: `…/hermes-passbolt/agent/passphrase.txt` becomes
+  `~/.config/hermes-passbolt/passphrase.txt`, and
+  `…/hermes-passbolt/agent/private-key.asc` becomes
+  `~/.config/hermes-passbolt/private-key.asc`. The `agent` subdirectory
+  creation line then has nothing to create and goes away.
+- Replace the uid in the fingerprint line
+  (`=agent-name (agent account) <agent@example.com>`) with this account's
+  own uid, so the line names exactly one key.
+
+Its setup is then finished without a browser as in section 3 of the same
+page.
 
 Register the user with the role it needs:
 
@@ -50,6 +65,12 @@ The account stays pending until its setup is completed. The two checks — the
 account is active, and its register token is consumed — are in the client
 skill, with the commands: `../passbolt-client/references/agent-onboarding.md`,
 section 3.
+
+With the setup completed, the machine-side tools come next:
+`../passbolt-client/references/client-setup.md`, sections 2–3 (venv, local
+config, imported key). Every later API step against this server from this
+machine — the session helper of `server/README.md`, "Bootstrap a fresh
+server", included — logs in with that interpreter and that key.
 
 ## Give an account the shared metadata key
 
