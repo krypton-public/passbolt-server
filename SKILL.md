@@ -3,7 +3,7 @@ name: passbolt-server
 description: "Install, run, back up, restore or repair a self-hosted Passbolt server."
 version: 1.0.0
 author: public-ai-skills contributors
-license: MIT
+license: WTFPL-2.0
 platforms: [linux]
 metadata:
   hermes:
