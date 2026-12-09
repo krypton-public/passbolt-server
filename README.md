@@ -33,9 +33,10 @@ three server templates. Using a vault is the sibling skill
    the templates from this folder into its own working directory, so the
    skill itself is never edited.
 
-3. To prove a repaired or restored server, install `passbolt-client` beside
-   this skill, as sibling folders, and sign in with it (that skill's
-   `README.md`). Pages here that name a client command run it from the
+3. A server is proven through a vault, so install `passbolt-client` beside
+   this skill, as sibling folders. When you have no account yet, start with
+   `references/accounts.md`; with one, follow that skill's `README.md`,
+   "Install the skill (you already have a Passbolt account)". Pages here that name a client command run it from the
    client skill's folder.
 
 ## What was exercised, and what was not

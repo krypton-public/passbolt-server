@@ -274,7 +274,13 @@ sudo chown -R 33:33 data/app/gpg data/app/gnupg data/app/uploads
 Do not `chown` `data/app/jwt`: it arrives `750 root:www-data` — the
 archive packs the whole `data` tree, so the jwt entries come back exactly
 as archived — and the entrypoint regenerates its contents at start
-(`server/README.md`). Start the rest and check that users can log in.
+(`server/README.md`). Start the stopped services and check that users can
+log in:
+
+```bash
+docker compose start
+docker compose ps
+```
 
 To rehearse without touching the live vault, restore into a separate
 directory as its own compose project (`-p <project>`) with proxy ports the

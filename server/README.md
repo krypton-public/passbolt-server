@@ -42,9 +42,15 @@ needed (`runuser -u nobody ...` exists only for a root shell).
    yourself, for example with `openssl rand -hex 32` each — do not use the
    placeholders.
 
-3. Put a certificate and its key for your server name at
-   `./data/ssl/cert.crt` and `./data/ssl/cert.key`. It must be one your
-   clients trust, issued for the name in `PASSBOLT_DOMAIN`. In a lab with no
+3. Create the folder, then put a certificate and its key for your server
+   name at `./data/ssl/cert.crt` and `./data/ssl/cert.key` (nothing else
+   in these steps creates the folder):
+
+   ```bash
+   mkdir -p data/ssl
+   ```
+
+   The certificate must be one your clients trust, issued for the name in `PASSBOLT_DOMAIN`. In a lab with no
    CA, a self-signed certificate is fine: generate it with openssl (include
    `subjectAltName=DNS:<name>`), call `curl -k`, and set
    `PASSBOLT_VERIFY_SSL=false` in the client config.
