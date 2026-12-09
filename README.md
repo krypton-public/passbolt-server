@@ -35,8 +35,9 @@ three server templates. Using a vault is the sibling skill
 
 3. A server is proven through a vault, so install `passbolt-client` beside
    this skill, as sibling folders. When you have no account yet, start with
-   `references/accounts.md`; with one, follow that skill's `README.md`,
-   "Install the skill (you already have a Passbolt account)". Pages here that name a client command run it from the
+   `references/accounts.md`; with one, follow
+   `../passbolt-client/README.md`, "Install the skill (you already have a
+   Passbolt account)". Pages here that name a client command run it from the
    client skill's folder.
 
 ## What was exercised, and what was not
