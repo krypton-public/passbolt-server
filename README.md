@@ -55,9 +55,13 @@ added after those runs: its rules were loaded in an isolated network
 namespace and were not run on the lab server.
 
 After an outside review, the Redis health check in the compose file was
-changed: the new check was run by hand in the running lab container (it
-passes with the right password and fails with a wrong one); a first start
-with the changed file was not run.
+changed. A first start with the changed file was then run on a clean
+machine: the four services came up, the status address answered, Redis was
+reported healthy on a check that signs in (the same check without a
+password is refused), and the health check showed the key faults the pages
+predict for a server whose key fingerprint is not set yet, with the eight
+expected warnings. The steps after the first start (setting the fingerprint,
+the metadata key) were not repeated on that machine.
 
 Not run: a change to a newer image version; any step that needs a web browser.
 
