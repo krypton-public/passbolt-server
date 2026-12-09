@@ -260,6 +260,8 @@ database accepts connections before the load:
 ```bash
 until docker exec passbolt-db-1 sh -c \
   'mysqladmin ping -upassbolt -p"$MYSQL_PASSWORD" --silent'; do sleep 1; done
+docker exec -i passbolt-db-1 sh -c \
+  'mysql -upassbolt -p"$MYSQL_PASSWORD" passbolt' < db.sql
 ```
 
 If the running containers were created with a different
@@ -342,6 +344,13 @@ ownership completes it on its own; a `restart passbolt` that lands
 mid-install instead kills the migration run and leaves the half-built
 database described in `server/README.md` step 4, so there is no restart
 line here either.
+
+The new keyring holds a new server key, while `.env` and
+`docker-compose.yml` still name the old one: the health check then reports
+five server-key failures ("The server key fingerprint doesn't match the one
+defined in the server's configuration file" and the keyring faults
+`admin.md` lists). Read the new fingerprint and set it as first start step 6 says
+(`server/README.md`) before the health check is trusted again.
 
 ## Writing the .env file
 
