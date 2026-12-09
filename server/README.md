@@ -209,7 +209,7 @@ Each later block re-reads what it needs from files in this directory
 shell or in separate calls (each terminal call is a fresh shell).
 
 **Step 1 — generate the organisation metadata key on YOUR machine — never
-inside the app container (skill rule 5).** If a Backups-restore
+inside the app container (the skill's second rule).** If a Backups-restore
 (`server/admin.md`, "Restore") may later bring the previous server back over
 this one — a restore is legitimate over a freshly wiped-and-bootstrapped
 stack too — the PREVIOUS organisation key is the live key again after it,
