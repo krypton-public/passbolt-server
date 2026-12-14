@@ -73,16 +73,16 @@ echo "$NEW_FP" > new-fpr.txt   # later steps may run in DIFFERENT shells: a
 ## 3. Export the key to the persistent files
 
 ```bash
-cd <directory holding docker-compose.yml>
+cd /srv/passbolt                       # the directory holding docker-compose.yml
 sudo cp data/app/gpg/serverkey.asc data/app/gpg/serverkey.asc.bak
 sudo cp data/app/gpg/serverkey_private.asc data/app/gpg/serverkey_private.asc.bak
 NEW_FP="$(cat new-fpr.txt)"   # the fingerprint via the FILE: this fence may
                               # run in a fresh shell, where step 2's variable
                               # did not survive
-docker exec passbolt-passbolt-1 su -s /bin/bash www-data -c "gpg --armor --export $NEW_FP" \
-  | sudo tee data/app/gpg/serverkey.asc > /dev/null
-docker exec passbolt-passbolt-1 su -s /bin/bash www-data -c "gpg --armor --export-secret-keys $NEW_FP" \
-  | sudo tee data/app/gpg/serverkey_private.asc > /dev/null
+docker exec passbolt-passbolt-1 su -s /bin/bash www-data -c "gpg --armor --export $NEW_FP" | \
+  sudo tee data/app/gpg/serverkey.asc > /dev/null
+docker exec passbolt-passbolt-1 su -s /bin/bash www-data -c "gpg --armor --export-secret-keys $NEW_FP" | \
+  sudo tee data/app/gpg/serverkey_private.asc > /dev/null
 sudo chown 33:33 data/app/gpg/serverkey.asc data/app/gpg/serverkey_private.asc
 rm new-fpr.txt   # spent: step 5 puts the fingerprint into .env (and the
                  # value is echoed again on any step-2 re-run)
@@ -136,8 +136,8 @@ sleep 10
 ```
 
 ```bash
-gpg --armor --export <user key fingerprint> \
-  | docker exec -i passbolt-passbolt-1 su -s /bin/bash www-data -c 'gpg --import'
+gpg --armor --export "<user key fingerprint>" | \
+  docker exec -i passbolt-passbolt-1 su -s /bin/bash www-data -c 'gpg --import'
 ```
 
 Then:

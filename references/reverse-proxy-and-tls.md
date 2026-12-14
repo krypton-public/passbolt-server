@@ -53,10 +53,12 @@ Check both sides:
 
 ```bash
 # what the proxy allows towards backends
-grep proxy_ssl_protocols <nginx config path>            # look for TLSv1.3
+NGINX_CONF=/etc/nginx/nginx.conf        # your nginx config path
+grep proxy_ssl_protocols "$NGINX_CONF"  # look for TLSv1.3
 # what the backend accepts
-echo | openssl s_client -connect <backend-address>:443 -servername passbolt.example.com \
-  | grep "Protocol :"
+BACKEND=passbolt-backend.example.com    # the backend address
+echo | openssl s_client -connect "$BACKEND:443" -servername passbolt.example.com | \
+  grep "Protocol :"
 ```
 
 Fix with an nginx ingress annotation:

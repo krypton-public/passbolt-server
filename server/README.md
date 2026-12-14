@@ -32,9 +32,10 @@ needed (`runuser -u nobody ...` exists only for a root shell).
 
    ```bash
    mkdir -p ~/passbolt && cd ~/passbolt
-   cp <this repo>/server/docker-compose.example.yml docker-compose.yml
-   cp <this repo>/server/Caddyfile.example Caddyfile
-   cp <this repo>/server/env.example .env
+   REPO=~/passbolt-server        # your clone of this repo
+   cp "$REPO"/server/docker-compose.example.yml docker-compose.yml
+   cp "$REPO"/server/Caddyfile.example Caddyfile
+   cp "$REPO"/server/env.example .env
    chmod 600 .env
    ```
 
@@ -235,9 +236,10 @@ possibility, copy the five files to a safe place first — they are the OLD
 organisation key — and after such a restore re-import its secret half with
 
 ```bash
+SAVED_DIR=/root/passbolt-key-backup   # wherever the five saved files went
 gpg --batch --pinentry-mode loopback \
-  --passphrase-file <path to the saved metadata-key-passphrase.txt> \
-  --import <path to the saved org-priv.asc>
+  --passphrase-file "$SAVED_DIR/metadata-key-passphrase.txt" \
+  --import "$SAVED_DIR/org-priv.asc"
 ```
 
 (a bare `--import` of a passphrase-protected secret key answers
@@ -292,8 +294,8 @@ not match the server, silently baked into the stored envelope.
 
 ```bash
 CSRF=$(cat .csrf); URL=$(cat .url); MFP=$(cat org-fpr.txt)
-export ADMIN_FPR=<40-hex admin fingerprint>    # gpg --list-keys <admin@…>
-export ADMIN_ID=<admin user uuid>              # ~/.venvs/passbolt/bin/python ~/.hermes/skills/passbolt-client/scripts/passbolt_api.py me
+export ADMIN_FPR="<40-hex admin fingerprint>"    # gpg --list-keys <admin email>
+export ADMIN_ID="<admin user uuid>"              # ~/.venvs/passbolt/bin/python ~/.hermes/skills/passbolt-client/scripts/passbolt_api.py me
 
 gpg --batch --pinentry-mode loopback \
   --passphrase-file ./metadata-key-passphrase.txt --armor \
@@ -342,8 +344,8 @@ CSRF=$(cat .csrf); URL=$(cat .url); KEYID=$(cat keyid.txt)
 # (the image's default uid is configurable, so an address in a doc would be
 # wrong on someone else's server):
 gpg --import ./data/app/gpg/serverkey.asc
-export SERVER_FPR=$(gpg --show-keys --with-colons ./data/app/gpg/serverkey.asc 2>/dev/null \
-  | awk -F: '/^fpr/{print $10; exit}')
+export SERVER_FPR=$(gpg --show-keys --with-colons ./data/app/gpg/serverkey.asc 2>/dev/null | \
+  awk -F: '/^fpr/{print $10; exit}')
 
 python3 - <<'EOF'
 import json, os, subprocess
