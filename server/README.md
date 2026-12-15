@@ -10,11 +10,15 @@ Four containers: `passbolt` (the application), `db` (MariaDB), `redis` and
 ## Prerequisites
 
 - Docker and the compose plugin. Debian 13 (trixie) ships both as
-  `apt install docker.io docker-compose docker-buildx` (there is no
+  `apt install docker.io docker-compose docker-buildx`, as root or with
+  `sudo` and `-y` for an unattended run (there is no
   `docker-compose-v2` package in Debian); Docker's own repository ships
   `docker-ce` plus the compose plugin.
 - Your user in the `docker` group, with `docker run --rm hello-world`
-  working as that user.
+  working as that user. Nothing puts a user in that group until you do:
+  `sudo usermod -aG docker <user>`, then log out and back in (the group
+  applies to new logins only), or prove it in the current session with
+  `sg docker -c 'docker run --rm hello-world'`.
 - Outbound HTTPS to pull the images.
 
 **Container gotcha:** in a Debian 13 LXC, `apt` and other non-root network
@@ -334,7 +338,9 @@ echo "$KEYID" > keyid.txt   # a UUID — step 3 needs it (not the fingerprint)
 
 **Step 3 — give the server its own copy** (needed while
 `zero_knowledge_key_share` is false, the default — without it the health
-check reports the three metadata FAILs above). Same envelope as step 2,
+check still reports `The server does not have access to metadata key.`, the
+last of the three metadata FAILs above; step 2 clears the first two). Same
+envelope as step 2,
 encrypted to the SERVER's public key (`./data/app/gpg/serverkey.asc`):
 
 ```bash
@@ -402,7 +408,9 @@ curl -k -s -b cookies -H "X-CSRF-Token: $CSRF" \
 ```
 
 Then `passbolt_api.py create` works and the health check is back to zero
-[FAIL] lines. Store the org key passphrase with your other credentials — in
+[FAIL] lines from the metadata checks (a release newer than the pinned tag
+adds one of its own, `This installation is not up to date`; see the health
+check page in `server/admin.md`). Store the org key passphrase with your other credentials — in
 Passbolt itself once the vault works. The run leaves key material and a
 session in this directory (`org-priv.asc`, `keys_payload.json`,
 `server_copy.json`, `metadata-key-passphrase.txt`, `.csrf`, `cookies`): keep

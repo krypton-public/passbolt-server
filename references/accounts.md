@@ -30,7 +30,9 @@ it before running it:
   own uid, so the line names exactly one key.
 
 Its setup is then finished without a browser as in section 3 of the same
-page.
+page. That section reads the server's address from the client's local
+config file; on a machine that has none yet, its note says which step
+creates it.
 
 Register the user with the role it needs:
 
