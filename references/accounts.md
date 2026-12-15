@@ -47,7 +47,7 @@ To start registration follow the link provided in your mailbox or here:
 https://passbolt.example.com/setup/start/<user-id>/<token>
 ```
 
-The link carries a one-time token, and it now sits in the terminal and in the shell history of the account that ran the command. Save that link: the user's setup needs no email when it is at hand. If you DO
+The link carries a one-time token, and it now sits in the terminal and in the shell history of the account that ran the command. Save that link: the user's setup needs no email when it is at hand. The token at the end of the link is UUID-shaped (dashes included): copy it whole, because a pattern that stops at the first dash yields a truncated token and the setup POST then fails with a bare 4xx that names nothing useful (the parse that works is in the client skill: `../passbolt-client/references/agent-onboarding.md`, §2). If you DO
 want the email sent (SMTP configured), flush the queue; otherwise skip it
 (`server/admin.md`, "Email"):
 
