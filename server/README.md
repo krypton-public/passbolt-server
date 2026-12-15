@@ -18,7 +18,10 @@ Four containers: `passbolt` (the application), `db` (MariaDB), `redis` and
   working as that user. Nothing puts a user in that group until you do:
   `sudo usermod -aG docker <user>`, then log out and back in (the group
   applies to new logins only), or prove it in the current session with
-  `sg docker -c 'docker run --rm hello-world'`.
+  `sg docker -c 'docker run --rm hello-world'`. A shell that started before
+  the user was added (an ssh command, a long-running agent session) still
+  lacks the group: prefix its docker lines the same way, or use
+  `sudo docker`.
 - Outbound HTTPS to pull the images.
 
 **Container gotcha:** in a Debian 13 LXC, `apt` and other non-root network

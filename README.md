@@ -51,12 +51,17 @@ three server templates. Using a vault is the sibling skill
 
 ## What was exercised, and what was not
 
-The install, the metadata-key setup, the health check, accounts, the mail
-queue, backups, a restore over a running server, a reset to a fresh server
-and the keyring recovery were each run as written on a clean machine against
-a lab server and checked by their stated results, in the form this
-repository has. All of it on Passbolt CE 5.18.0, image `5.18.0-1-ce`: the
-release this skill is designed for. A newer release was not run.
+The install, the metadata-key setup, the health check (its one version
+FAIL on the pinned release and exactly the eight listed warnings),
+accounts, the mail queue's test send, digest and queue select, and the
+Redis health check change with its re-run first start were each run as
+written on a clean machine against a lab server and checked by their
+stated results. In the latest of those runs the Backups block ran as
+written (the four socket-ignored tar lines, the checksum check) and the
+Restore sequence ran end to end: an entry created before the backup read
+back byte-identical afterwards, and one created after it was gone. All of
+it on Passbolt CE 5.18.0, image `5.18.0-1-ce`: the release this skill is
+designed for. A newer release was not run.
 
 The paragraph on limiting who can reach the server (`server/README.md`) was
 added after those runs: its rules were loaded in an isolated network
@@ -71,7 +76,12 @@ predict for a server whose key fingerprint is not set yet, with the eight
 expected warnings. The steps after the first start (setting the fingerprint,
 the metadata key) were not repeated on that machine.
 
-Not run: a change to a newer image version; any step that needs a web browser.
+Not run in the latest loop: the reset to a fresh server and the keyring
+recovery (an earlier loop ran both as written; the latest loop only
+syntax-checked the recovery page's blocks), `purge_email_queue`, a change
+to a newer image version, and the steps that need a web browser (the
+register link in `references/accounts.md`, and the browser setup path in
+`../passbolt-client/references/agent-onboarding.md`).
 
 ## Security notes
 

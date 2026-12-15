@@ -407,8 +407,9 @@ docker compose down
 sudo rm -rf data
 ```
 
-`sudo rm -rf data` also deletes the TLS certificate under `data/ssl/` (the
-Backups table above does not list it). Provision the certificate again NOW
+`sudo rm -rf data` also deletes the TLS certificate under `data/ssl/`, which
+the Backups table above does list: an archive made before the reset holds a
+copy. Provision the certificate again NOW
 (first start step 3), BEFORE the next `docker compose up -d`: docker makes a
 missing bind FILE source an empty DIRECTORY, caddy then crash-loops with
 `read /certs/cert.crt: is a directory`, and a plain `restart` never re-binds
