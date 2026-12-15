@@ -25,9 +25,11 @@ it before running it:
   `…/hermes-passbolt/agent/private-key.asc` becomes
   `~/.config/hermes-passbolt/private-key.asc`. The `agent` subdirectory
   creation line then has nothing to create and goes away.
-- Replace the uid in the fingerprint line
-  (`=agent-name (agent account) <agent@example.com>`) with this account's
-  own uid, so the line names exactly one key.
+- Replace the uid (`agent-name (agent account) <agent@example.com>`)
+  with this account's own uid in BOTH lines of the block that carry it — the
+  key generation line and the fingerprint line — so each names exactly one
+  key; changed in the fingerprint line alone, the block stops with
+  `gpg: error reading key: No secret key`.
 
 Its setup is then finished without a browser as in section 3 of the same
 page. That section reads the server's address from the client's local

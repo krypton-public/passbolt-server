@@ -75,8 +75,8 @@ clears by itself (rerun the check, or run `cake cache clear _cake_model_`):
 - `The passbolt config file is missing in /etc/passbolt/` — configuration
   comes from environment variables, so no `/etc/passbolt/passbolt.php`;
 - `The SMTP Settings source is: env variables.` — SMTP read from env;
-- `Host availability checking is disabled.` —
-  `PASSBOLT_EMAIL_VALIDATE_MX=false`;
+- `Host availability checking is disabled.` — printed whether or not
+  `PASSBOLT_EMAIL_VALIDATE_MX` is set; removing the setting does not clear it;
 - `Some email notifications are disabled by the administrator.` — email
   notifications partly disabled.
 
