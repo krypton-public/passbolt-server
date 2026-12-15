@@ -57,8 +57,9 @@ NGINX_CONF=/etc/nginx/nginx.conf        # your nginx config path
 grep proxy_ssl_protocols "$NGINX_CONF"  # look for TLSv1.3
 # what the backend accepts
 BACKEND=passbolt-backend.example.com    # the backend address
+# "Protocol" and ":" are spaced differently across OpenSSL versions; match both
 echo | openssl s_client -connect "$BACKEND:443" -servername passbolt.example.com | \
-  grep "Protocol :"
+  grep -E "Protocol *:?"
 ```
 
 Fix with an nginx ingress annotation:
