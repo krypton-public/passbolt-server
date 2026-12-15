@@ -418,6 +418,10 @@ it out of any repo or sync, and delete what you no longer need.
 
 ## After a version change
 
+This skill was written and run for image tag `5.18.0-1-ce`. A move to
+another tag is a version change, and no version change has been run on these
+pages.
+
 - `.env` pins the image tag (`PASSBOLT_IMAGE_TAG`). Pin it: `latest` tags
   move without a record of what changed.
 - Before moving to a new tag, read the release notes for the application

@@ -53,8 +53,9 @@ back instead of tracing a server problem. With that check able to reach the
 repository, the templates followed exactly leave **no `[FAIL]` lines at
 all** while the pinned image tag is the newest release. Once a newer
 release exists, the version check reports one `[FAIL]` (`This installation
-is not up to date`): move the tag (`server/README.md`, "After a version
-change") when you want that line gone.
+is not up to date`). Staying on the pinned release is a valid choice. Moving
+the tag is a version change (`server/README.md`, "After a version change"),
+which this skill has not run.
 
 If the health check reports `[FAIL] No server metadata private key found.` /
 `No active metadata key found.` / `The server does not have access to

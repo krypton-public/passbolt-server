@@ -1,7 +1,7 @@
 ---
 name: passbolt-server
 description: "Install, run, back up, restore or repair a self-hosted Passbolt server."
-version: 1.1.3
+version: 1.1.4
 author: public-ai-skills contributors
 license: WTFPL-2.0
 platforms: [linux]
@@ -15,6 +15,10 @@ metadata:
 Running a Passbolt Community Edition server from the templates in this
 skill: four containers (the application, the database, a cache and a TLS
 proxy), everything persistent under one data directory.
+
+**Designed for:** Passbolt Community Edition 5.18.0, image
+`passbolt/passbolt:5.18.0-1-ce`. Every page in this skill was run against
+that release. Newer releases exist; these pages have not been run on them.
 
 Nothing instance-specific lives in this skill: names, addresses, passwords
 and keys come from your own `.env` file, which you create and never commit.
@@ -87,7 +91,9 @@ name is relative to the folder of the page that names it;
 Do not report success without each check's criterion.
 
 1. **Health check:** `cake passbolt healthcheck` (`server/admin.md`) prints
-   no `[FAIL]` line. Warnings are listed in that page.
+   no `[FAIL]` line. The one expected exception is the version line (`This
+   installation is not up to date`), which appears on the pinned release
+   once a newer one exists. Warnings are listed in that page.
 2. **Containers:** `docker compose ps` lists the four services as up.
 3. **An account signs in:** with the client skill,
    `~/.venvs/passbolt/bin/python scripts/passbolt_api.py me` (run from the

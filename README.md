@@ -55,7 +55,8 @@ The install, the metadata-key setup, the health check, accounts, the mail
 queue, backups, a restore over a running server, a reset to a fresh server
 and the keyring recovery were each run as written on a clean machine against
 a lab server and checked by their stated results, in the form this
-repository has.
+repository has. All of it on Passbolt CE 5.18.0, image `5.18.0-1-ce`: the
+release this skill is designed for. A newer release was not run.
 
 The paragraph on limiting who can reach the server (`server/README.md`) was
 added after those runs: its rules were loaded in an isolated network
