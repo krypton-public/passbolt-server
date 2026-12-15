@@ -222,6 +222,11 @@ the next run.
 
 ## Database access
 
+Every `docker` line in this section needs the docker group from the install
+prerequisites (`server/README.md`). A shell without it (one opened before the
+user joined the group, an ssh command) runs them with `sudo ` in front of
+`docker`.
+
 ```bash
 docker exec passbolt-db-1 sh -c 'mysql -upassbolt -p"$MYSQL_PASSWORD" passbolt'
 ```
