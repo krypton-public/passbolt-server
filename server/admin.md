@@ -38,7 +38,7 @@ shows the containers up.
 ### What the health check complains about
 
 With the templates followed exactly — including the bootstrap's server-copy
-step (`server/README.md` step 3) — there is one environment-dependent check
+step (`server/README.md`, "Bootstrap a fresh server", step 3) — there is one environment-dependent check
 to know about. On a machine with no outbound connection to the passbolt
 upstream version repository (air-gapped, or restricted DNS that does not
 answer for the repository name), the version check always answers
@@ -60,7 +60,7 @@ which this skill has not run.
 If the health check reports `[FAIL] No server metadata private key found.` /
 `No active metadata key found.` / `The server does not have access to
 metadata key.`, the server's own `user_id NULL` key row is missing: run
-`server/README.md` step 3. Remaining WARNs are expected — eight lines on a
+`server/README.md`, "Bootstrap a fresh server", step 3. Remaining WARNs are expected — eight lines on a
 self-signed lab server with no NTP:
 
 - `SSL peer certificate does not validate.`,
