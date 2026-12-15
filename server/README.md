@@ -373,8 +373,9 @@ CSRF=$(cat .csrf); URL=$(cat .url); KEYID=$(cat keyid.txt)
 # half only), and take its fingerprint from the file so no uid is guessed
 # (the image's default uid is configurable, so an address in a doc would be
 # wrong on someone else's server):
-gpg --import ./data/app/gpg/serverkey.asc
-export SERVER_FPR=$(gpg --show-keys --with-colons ./data/app/gpg/serverkey.asc 2>/dev/null | \
+COMPOSE_DIR=~/passbolt   # the directory holding docker-compose.yml
+gpg --import "$COMPOSE_DIR/data/app/gpg/serverkey.asc"
+export SERVER_FPR=$(gpg --show-keys --with-colons "$COMPOSE_DIR/data/app/gpg/serverkey.asc" 2>/dev/null | \
   awk -F: '/^fpr/{print $10; exit}')
 
 python3 - <<'EOF'

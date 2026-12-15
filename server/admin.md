@@ -61,7 +61,9 @@ If the health check reports `[FAIL] No server metadata private key found.` /
 `No active metadata key found.` / `The server does not have access to
 metadata key.`, the server's own `user_id NULL` key row is missing: run
 `server/README.md`, "Bootstrap a fresh server", step 3. Remaining WARNs are expected — eight lines on a
-self-signed lab server with no NTP:
+self-signed lab server with no NTP, once the entrypoint has finished. A check
+run during first start can show one more, about the model schema cache; it
+clears by itself (rerun the check, or run `cake cache clear _cake_model_`):
 
 - `SSL peer certificate does not validate.`,
   `Using a self-signed certificate.` and
@@ -279,6 +281,7 @@ EOF
 docker cp escrow-check.sql passbolt-db-1:/tmp/escrow-check.sql
 docker exec passbolt-db-1 sh -c 'mysql -upassbolt -p"$MYSQL_PASSWORD" passbolt < /tmp/escrow-check.sql'
 docker exec passbolt-db-1 rm /tmp/escrow-check.sql
+rm escrow-check.sql   # spent: it holds only the SELECTs above
 ```
 
 A clean server prints no `organization_settings` rows and `0` for every

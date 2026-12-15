@@ -49,6 +49,9 @@ default. A backend accepting TLS 1.3 only fails the handshake with
 "tlsv1 alert internal error", showing up as intermittent 400 and 502
 responses.
 
+The first half of this check reads an nginx configuration. A stack built from this repository's templates has no nginx: its front is Caddy
+(`Caddyfile.example` in this skill), whose own TLS client offers TLS 1.3 to the backend, so the version mismatch described above does not arise there — on such a stack only the second half applies.
+
 Check both sides:
 
 ```bash

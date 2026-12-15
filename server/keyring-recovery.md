@@ -73,7 +73,7 @@ echo "$NEW_FP" > new-fpr.txt   # later steps may run in DIFFERENT shells: a
 ## 3. Export the key to the persistent files
 
 ```bash
-cd /srv/passbolt                       # the directory holding docker-compose.yml
+cd ~/passbolt      # the directory holding docker-compose.yml (where First start put it)
 sudo cp data/app/gpg/serverkey.asc data/app/gpg/serverkey.asc.bak
 sudo cp data/app/gpg/serverkey_private.asc data/app/gpg/serverkey_private.asc.bak
 NEW_FP="$(cat new-fpr.txt)"   # the fingerprint via the FILE: this fence may
