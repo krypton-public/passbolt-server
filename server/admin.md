@@ -100,7 +100,8 @@ These are REAL faults:
 docker exec passbolt-passbolt-1 su -s /bin/bash www-data -c \
   '/usr/share/php/passbolt/bin/cake passbolt users_index'
 
-# register a user (the first user on a fresh server becomes admin)
+# register a user with the role it needs (-r user, or -r admin for one that
+# administers the server; a server needs at least one admin)
 docker exec passbolt-passbolt-1 su -s /bin/bash www-data -c \
   '/usr/share/php/passbolt/bin/cake passbolt register_user -u user@example.com -f First -l Last -r user'
 ```

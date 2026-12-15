@@ -66,7 +66,13 @@ needed (`runuser -u nobody ...` exists only for a root shell).
    The certificate must be one your clients trust, issued for the name in `PASSBOLT_DOMAIN`. In a lab with no
    CA, a self-signed certificate is fine: generate it with openssl (include
    `subjectAltName=DNS:<name>`), call `curl -k`, and set
-   `PASSBOLT_VERIFY_SSL=false` in the client config.
+   `PASSBOLT_VERIFY_SSL=false` in the client config:
+
+   ```bash
+   openssl req -x509 -newkey rsa:2048 -nodes -days 365 \
+     -keyout data/ssl/cert.key -out data/ssl/cert.crt \
+     -subj "/CN=<server name>" -addext "subjectAltName=DNS:<server name>"
+   ```
 
 4. Start and fix ownership:
 
@@ -169,6 +175,21 @@ local config, imported key) on this machine — the bootstrap's session
 helper logs in with exactly that interpreter and key.
 
 ## Bootstrap a fresh server (organisation metadata key + v5)
+
+Run this section signed in as an account with the **admin** role. An account
+registered with `-r user` is refused at step 2 with `403 Access restricted to
+administrators.` Register one with `-r admin` (`server/admin.md`, the
+register line), or promote an account that already exists — from the server
+host, with an existing administrator named as the acting one:
+
+```bash
+docker exec passbolt-passbolt-1 su -s /bin/bash www-data -c \
+  '/usr/share/php/passbolt/bin/cake passbolt user_promote_to_administrator \
+   -a "<admin-username>" -u "<user-username>"'
+```
+
+A newly registered or promoted account signs in only after its setup is
+complete (`../passbolt-client/references/agent-onboarding.md`, §3).
 
 Symptoms that this section fixes:
 
